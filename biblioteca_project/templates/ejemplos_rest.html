@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Ejemplos REST{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+		<h1>Ejemplos REST</h1>
+		<p>Base URL: <strong>/api/</strong></p>
+
+		<h2>Endpoints principales</h2>
+		<ul>
+				<li>/api/libros/</li>
+				<li>/api/autores/</li>
+				<li>/api/categorias/</li>
+				<li>/api/editoriales/</li>
+				<li>/api/prestamos/</li>
+		</ul>
+
+		<h2>GET - Listar libros</h2>
+		<pre><code>GET http://127.0.0.1:8000/api/libros/</code></pre>
+
+		<h2>GET - Buscar por titulo</h2>
+		<pre><code>GET http://127.0.0.1:8000/api/libros/?search=soledad</code></pre>
+
+		<h2>GET - Filtrar por categoria</h2>
+		<pre><code>GET http://127.0.0.1:8000/api/libros/?categoria=1</code></pre>
+
+		<h2>POST - Crear libro</h2>
+		<pre><code>POST http://127.0.0.1:8000/api/libros/
+Content-Type: application/json
+
+{
+	"titulo": "Libro demo",
+	"isbn": "1234567890123",
+	"autor": 1,
+	"editorial": 1,
+	"categoria": 1,
+	"fecha_publicacion": "2024-01-01",
+	"numero_paginas": 200,
+	"idioma": "Espanol",
+	"estado": "disponible",
+	"stock_total": 3,
+	"stock_disponible": 3,
+	"ubicacion_fisica": "Estante Z-01"
+}</code></pre>
+
+		<h2>PUT - Actualizar libro</h2>
+		<pre><code>PUT http://127.0.0.1:8000/api/libros/1/
+Content-Type: application/json
+
+{
+	"titulo": "Libro demo actualizado",
+	"isbn": "1234567890123",
+	"autor": 1,
+	"editorial": 1,
+	"categoria": 1,
+	"fecha_publicacion": "2024-01-01",
+	"numero_paginas": 220,
+	"idioma": "Espanol",
+	"estado": "disponible",
+	"stock_total": 3,
+	"stock_disponible": 3,
+	"ubicacion_fisica": "Estante Z-01"
+}</code></pre>
+
+		<h2>PATCH - Actualizar parcial</h2>
+		<pre><code>PATCH http://127.0.0.1:8000/api/libros/1/
+Content-Type: application/json
+
+{
+	"stock_disponible": 2
+}</code></pre>
+
+		<h2>DELETE - Eliminar libro</h2>
+		<pre><code>DELETE http://127.0.0.1:8000/api/libros/1/</code></pre>
+
+		<h2>Postman</h2>
+		<ol>
+				<li>Crear una coleccion llamada Biblioteca REST.</li>
+				<li>Agrega requests GET/POST/PUT/PATCH/DELETE con las URLs anteriores.</li>
+				<li>Para POST/PUT/PATCH selecciona Body - raw - JSON.</li>
+		</ol>
+</div>
+{% endblock %}

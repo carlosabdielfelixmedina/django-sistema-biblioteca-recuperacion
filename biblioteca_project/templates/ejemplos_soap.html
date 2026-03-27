@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Ejemplos SOAP{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+	<h1>Ejemplos SOAP</h1>
+	<p>WSDL: <strong>http://127.0.0.1:8000/soap/?wsdl</strong></p>
+
+	<h2>Operaciones disponibles</h2>
+	<ul>
+		<li>listar_libros</li>
+		<li>obtener_libro</li>
+		<li>buscar_libros_por_titulo</li>
+		<li>buscar_libros_por_autor</li>
+		<li>buscar_libros_por_categoria</li>
+		<li>listar_libros_disponibles</li>
+		<li>crear_prestamo</li>
+		<li>devolver_libro</li>
+		<li>obtener_prestamos_usuario</li>
+		<li>listar_prestamos_activos</li>
+	</ul>
+
+	<h2>Probar con navegador</h2>
+	<pre><code>http://127.0.0.1:8000/soap/?wsdl</code></pre>
+
+	<h2>Ejemplo con Python + zeep</h2>
+	<pre><code>from zeep import Client
+
+client = Client("http://127.0.0.1:8000/soap/?wsdl")
+libros = client.service.listar_libros()
+for libro in libros:
+	print(libro.titulo)
+
+detalle = client.service.obtener_libro(1)
+print(detalle.titulo)
+
+activos = client.service.listar_prestamos_activos()
+print(len(activos))
+</code></pre>
+
+	<h2>Prestamo (crear y devolver)</h2>
+	<pre><code># Crear prestamo
+resultado = client.service.crear_prestamo(1, 1, 14)
+print(resultado.exito, resultado.mensaje)
+
+# Devolver prestamo
+resultado = client.service.devolver_libro(1)
+print(resultado.exito, resultado.mensaje)
+</code></pre>
+</div>
+{% endblock %}
